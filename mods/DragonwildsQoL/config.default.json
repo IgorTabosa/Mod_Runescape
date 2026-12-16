@@ -5,10 +5,8 @@
   "modulos": {
     "tempo": {
       "ativo": false,
-      "dia_minutos": 40,
-      "noite_minutos": 12,
-      "amanhecer_minutos": 3,
-      "entardecer_minutos": 3
+      "dia_minutos": 17.5,
+      "noite_minutos": 6.5
     },
     "clima": {
       "ativo": false,

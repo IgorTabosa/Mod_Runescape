@@ -67,8 +67,8 @@
 ### Fase 4 — Módulos do mod (cada um com chave on/off)
 | # | Função | Viabilidade (pesquisa) | Status |
 |---|---|---|---|
-| 4.1 | Duração do dia e da noite | 🟢 Trilha B (A se a taxa estiver em tabela) | ⏳ |
-| 4.2 | Duração do amanhecer/entardecer | 🟡 Trilha B; testar suavidade visual no console | ⏳ |
+| 4.1 | Duração do dia e da noite | 🟢 Feito e testado no servidor (sem pulo no relógio). Falta ver no console | ✅ servidor |
+| 4.2 | Duração do amanhecer/entardecer | Descartado pelo Igor (16/12): entra na duração do dia/noite | ❌ |
 | 4.3 | Frequência de chuva e raios | 🟡 Trilha B, se o clima for sorteado no servidor | ⏳ |
 | 4.4 | Baús ligados a estações de processamento | 🟢 Trilha B (estende o baú Linked vanilla às estações de processamento) | ⏳ |
 | 4.5 | Enviar produtos prontos ao armazenamento | 🟢 Trilha B | ⏳ |
@@ -99,3 +99,4 @@
 - 2026-12-16: Servidor Linux de teste subiu com o Owner ID; join code gerado. Caminho real do ini: Saved/Config/LinuxServer/.
 - 2026-12-16: Xbox não conecta ao servidor de teste: nenhum pacote chega ao PC. Indício de CGNAT do provedor (salto 100.66.16.1). Igor vai checar o IP WAN do roteador; alternativa: testar com console no servidor do host no fim.
 - 2026-12-16: UE4SS funcionando no servidor Windows sob Wine (proxy version.dll). Dump de classes feito e mapa em jogo/MAPA_CLASSES.md. Dia/noite: AInGameTimeActor.RealTimeMinutesPerInGameDay; clima: pesos em UWeatherSystemSetupDataAsset.
+- 2026-12-16: Módulo tempo pronto e testado no servidor: dia e noite com durações separadas, sem pulo no relógio (ajusta StoredTime ao trocar RealTimeMinutesPerInGameDay). Amanhecer/entardecer descartado pelo Igor.

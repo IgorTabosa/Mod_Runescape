@@ -28,7 +28,7 @@ ARQ_PADRAO = os.path.join(PASTA_MOD, "config.default.json")
 ARQ_ESTADO = os.path.join(PASTA_MOD, "estado.txt")
 
 NOMES = {
-    "tempo": "Duração do dia/noite/amanhecer",
+    "tempo": "Duração do dia e da noite",
     "clima": "Chuva e raios",
     "estacoes": "Baús ligados às estações",
     "portas": "Portas automáticas",
@@ -36,8 +36,7 @@ NOMES = {
 }
 # Limites para o grupo não quebrar o jogo com valores absurdos.
 LIMITES = {
-    "dia_minutos": (5, 240), "noite_minutos": (2, 240),
-    "amanhecer_minutos": (0.5, 30), "entardecer_minutos": (0.5, 30),
+    "dia_minutos": (2, 240), "noite_minutos": (1, 240),
     "chuva_multiplicador": (0, 5), "raios_multiplicador": (0, 5),
     "raio_metros": (2, 30), "minimo_combustivel": (0, 100),
     "distancia_metros": (1, 10), "fechar_apos_segundos": (1, 30),
