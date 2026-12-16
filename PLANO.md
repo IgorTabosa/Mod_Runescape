@@ -53,7 +53,7 @@
 
 ### Fase 2 — Servidor dedicado de teste
 - ✅ 2.1 Servidor oficial baixado via SteamCMD (app 4019830, buildid 27267061): `/srv/rsdw/linux` e `/srv/rsdw/windows` no Ubuntu (ver `server/README.md`)
-- 🔄 2.2 Servidor Linux de teste rodando (`server/iniciar-linux.sh`, usuário `rsdw`, backup antes de iniciar), sessão registrada no EOS com o Owner ID. Config fica em `Saved/Config/LinuxServer/` (não `Linux/`). Falta: Xbox do Igor conectar (rede NAT do WSL2 pode bloquear)
+- 🔄 2.2 Servidor Linux de teste rodando (`server/iniciar-linux.sh`, usuário `rsdw`, backup antes de iniciar), sessão registrada no EOS com o Owner ID. Config fica em `Saved/Config/LinuxServer/` (não `Linux/`). Xbox achou o mundo mas não entrou → criado `linux/repasse-udp.ps1` (repasse UDP 7777/8888 Windows→WSL) + regra de firewall. Falta: encaminhamento no roteador para 192.168.1.12 e novo teste
 - ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
 - ⏳ 2.3b Provar Trilha B no Mac M4 do host (Wine sob Rosetta) com mod mínimo só de log. Se falhar: entregar só Trilha A e oferecer servidor Windows/hospedagem
 - ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
