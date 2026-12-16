@@ -1,0 +1,19 @@
+# Servidor Dragonwilds com mods. Uso: copie .env.exemplo para .env, ajuste e rode `docker compose up -d`.
+# No Mac (OrbStack) a imagem amd64 roda via Rosetta. Se a SteamCMD travar no Mac, use DOWNLOAD=none
+# e baixe o build Windows com o DepotDownloader para ./data/server.
+services:
+  rsdw-mods:
+    build:
+      context: ../..
+      dockerfile: server/docker/Dockerfile
+    image: rsdw-mods:local
+    platform: linux/amd64
+    container_name: rsdw-mods
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "7777:7777/udp"
+      - "8888:8888/udp"
+    volumes:
+      - ./data:/data
+    stop_grace_period: 60s

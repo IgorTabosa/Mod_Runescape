@@ -35,4 +35,4 @@ export WINEPREFIX=/home/rsdw/.wine WINEDEBUG=-all WINEARCH=win64
 export WINEDLLOVERRIDES="version=n,b;dwmapi=b"
 cd "$SRV/RSDragonwilds/Binaries/Win64"
 exec runuser -u rsdw -w WINEPREFIX,WINEDEBUG,WINEARCH,WINEDLLOVERRIDES -- \
-  xvfb-run -a wine RSDragonwildsServer-Win64-Shipping.exe RSDragonwilds -log "$@"
+  xvfb-run -a wine RSDragonwildsServer-Win64-Shipping.exe RSDragonwilds -log -nosound "$@"

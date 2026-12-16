@@ -85,7 +85,7 @@
 - ⏳ 5.2 Testar com o jogo atualizado (mod deve falhar "fechado": desliga sozinho se não achar a classe)
 
 ### Fase 6 — Entrega
-- ⏳ 6.1 Pacote de instalação para o host (Docker/OrbStack no Mac mini M4, Linux amd64 sob Rosetta) + integração com o bot do Telegram + README em pt-BR
+- 🔄 6.1 Pacote Docker pronto (`server/docker`: Dockerfile, compose, .env.exemplo, README); testado no PC (x86). Falta: testar no Mac M4 e integrar o bot do Telegram do host
 - ⏳ 6.2 Avaliar outras plataformas (Windows nativo, hospedagens tipo Shockbyte/Bisect que já oferecem UE4SS)
 - ⏳ 6.3 Commit no GitHub `IgorTabosa/Mod_Runescape`
 
@@ -102,3 +102,4 @@
 - 2026-12-16: Módulo tempo pronto e testado no servidor: dia e noite com durações separadas, sem pulo no relógio (ajusta StoredTime ao trocar RealTimeMinutesPerInGameDay). Amanhecer/entardecer descartado pelo Igor.
 - 2026-12-16: Módulo clima pronto e testado: multiplica pesos de chuva (Rain_Light/Heavy/Storm) e raios (Rain_LightningStorm) nos UDynamicWeatherProfile; desligar restaura. Estações/portas/estabilidade precisam de um mundo com construções para testar (mundo de teste está vazio).
 - 2026-12-16: Módulo estacoes escrito (não testado: mundo vazio). Todo acesso a objetos do jogo passou para ExecuteInGameThread. Pedido ao Igor: cópia do mundo do host para testar estações/portas/estabilidade.
+- 2026-12-16: Imagem Docker do servidor com mods funcionando no PC (precisa de -nosound e placa de som nula /etc/asound.conf dentro do container).

@@ -1,0 +1,5 @@
+*
+!server/proxy-version/
+!server/docker/entrypoint.sh
+!mods/DragonwildsQoL/
+!server/docker/asound.conf
