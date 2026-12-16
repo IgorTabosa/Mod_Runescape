@@ -12,3 +12,4 @@ linux/*.tar
 *.ucas
 *.utoc
 .env
+linux/instancia/

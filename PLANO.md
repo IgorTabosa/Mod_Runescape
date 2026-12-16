@@ -46,9 +46,10 @@
 - ✅ 1.1 Instalar Git para Windows (repositório local ligado a `origin/main`)
 - ✅ 1.1b Primeiro `git push` feito (login do GitHub salvo neste PC)
 - ✅ 1.2a Recursos WSL e Plataforma de Máquina Virtual ativados (OK do Igor em 16/12)
-- ⛔ 1.2b **Reiniciar o Windows**, depois rodar `linux\instalar-wsl.ps1` (atualiza o WSL, define v2, instala Ubuntu 24.04)
-- ⏳ 1.3 Instalar Docker Engine dentro do WSL2 (mesmo modelo do host: container amd64)
-- ⏳ 1.4 Documentar em `linux/README.md`
+- ✅ 1.2b WSL 3.0.5 + Ubuntu 24.04.5 instalados; disco movido para `linux\instancia\ext4.vhdx` (C: tem só ~6 GB livres)
+- ⏳ 1.2c Igor criar o usuário Linux (opcional; scripts rodam como root)
+- ✅ 1.3 Docker Engine 29.10.2 + Compose instalados no Ubuntu (systemd ligado), `hello-world` ok
+- ✅ 1.4 Documentar em `linux/README.md`
 
 ### Fase 2 — Servidor dedicado de teste
 - ⏳ 2.1 Baixar servidor oficial (SteamCMD, app 4019830) — build Linux e build Windows
@@ -92,3 +93,4 @@
 - 2026-12-16: Pesquisa concluída (`pesquisa/PESQUISA.md`): Linux só `.pak`; UE4SS só no build Windows (Wine); console OK em servidor modado desde 1.0.0.5; construção livre não recomendada; UI nova inviável no console → painel web.
 - 2026-12-16: WSL e VirtualMachinePlatform ativados via DISM; aguardando reinício. Push ao GitHub funcionando.
 - 2026-12-16: Decisões do Igor: descartados construção livre (4.9), tags de baú (4.10) e interface de receitas (4.7). Configuração via Telegram. Windows 10 é só bancada; alvo final é o Linux do Mac mini.
+- 2026-12-16: Ubuntu 24.04 no WSL2 (disco em linux\instancia) e Docker instalados e testados.

@@ -1,6 +1,6 @@
 # Rodar DEPOIS de reiniciar o Windows (os recursos WSL e VirtualMachinePlatform já foram ativados).
 # Pode pedir permissão de administrador (UAC).
-$ErrorActionPreference = 'Stop'
+$env:WSL_UTF8 = 1
 
 Write-Host '1/3 Atualizando o WSL para a versão da Microsoft Store/GitHub...'
 wsl.exe --update --web-download
