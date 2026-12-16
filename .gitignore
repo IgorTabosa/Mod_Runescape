@@ -1,0 +1,14 @@
+﻿# Binários e dados grandes / pessoais — nunca commitar
+server/install/
+server/steamcmd/
+server/data/
+server/*.log
+jogo/install/
+backups/*
+!backups/README.md
+linux/*.vhdx
+linux/*.tar
+*.pak
+*.ucas
+*.utoc
+.env

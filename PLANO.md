@@ -1,0 +1,79 @@
+# PLANO DE IMPLEMENTAÇÃO — Mods RuneScape: Dragonwilds
+
+> **Leia este arquivo antes de qualquer trabalho novo.** Atualize o status (e a seção "Registro") sempre que uma tarefa terminar.
+> Legenda: ✅ feito · 🔄 em andamento · ⏳ pendente · ⛔ bloqueado · ❌ inviável
+
+## Regras do projeto (não negociáveis)
+1. Mods **só no servidor** (server-side). Xbox Series S e PS5 não rodam mods de cliente.
+2. Tem que funcionar no servidor **Linux** do host (Docker amd64 no OrbStack, Mac mini M4, imagem `ghcr.io/runescape/rsdw-dedicated`).
+3. Nunca quebrar o jogo nem o save: **backup do mundo antes de todo teste**; cada mod liga/desliga por config.
+4. Só fontes legítimas: servidor dedicado oficial (Steam app **4019830**, login anônimo) e a cópia do jogo comprada. **Nada de build "da comunidade" pirata/crackeada.**
+5. Respeitar as regras da Jagex: nada que mexa em conta, anticheat, microtransações ou servidores oficiais. Tudo roda só no servidor privado do grupo.
+6. Fácil de instalar em outra máquina: scripts + README + config de exemplo.
+
+## Estrutura de pastas
+| Pasta | Conteúdo |
+|---|---|
+| `linux/` | Scripts e notas da instância Linux local (WSL2 + Ubuntu) |
+| `server/` | Servidor dedicado de teste (instalação via SteamCMD, configs, compose) |
+| `jogo/` | Notas sobre o cliente (o cliente é o do console/Steam do Igor; nada é instalado aqui sem fonte legítima) |
+| `mods/` | Código-fonte dos mods (UE4SS Lua) e configs |
+| `pesquisa/` | `PESQUISA.md` da thread de pesquisa |
+| `backups/` | Backups de mundo feitos antes de testes |
+| `scripts/` | Utilitários (backup, instalar mod, empacotar) |
+
+## Fatos técnicos confirmados
+- Servidor dedicado: Steam app 4019830, gratuito, login anônimo, Windows e Linux ([guia oficial](https://dragonwilds.runescape.com/news/how-to-dedicated-servers)). Precisa do Owner ID para iniciar. Portas UDP 7777 (jogo) e 8888 (beacon).
+- Mods de servidor hoje usam **UE4SS**, que exige o **build Windows** do servidor. No Linux isso significa rodar o servidor Windows sob **Wine/Proton dentro do container**. A confirmar na pesquisa (`pesquisa/PESQUISA.md`).
+- Consoles não carregam mods; só lógica do servidor afeta todos. Interface nova no cliente (menus, telas de receita) **não é possível** em console.
+
+## Fases
+
+### Fase 0 — Planejamento ✅
+- ✅ 0.1 Criar PLANO.md e pastas
+- 🔄 0.2 Ler `pesquisa/PESQUISA.md` e ajustar este plano
+
+### Fase 1 — Ambiente local Linux (Windows 10, este PC) 
+- ⏳ 1.1 Instalar Git para Windows (escopo de usuário)
+- ⛔ 1.2 Ativar WSL2 + Ubuntu 24.04 (**precisa de admin e reinício — aguardando OK do Igor**)
+- ⏳ 1.3 Instalar Docker Engine dentro do WSL2 (mesmo modelo do host: container amd64)
+- ⏳ 1.4 Documentar em `linux/README.md`
+
+### Fase 2 — Servidor dedicado de teste
+- ⏳ 2.1 Baixar servidor oficial (SteamCMD, app 4019830) — build Linux e build Windows
+- ⏳ 2.2 Subir servidor Linux puro e validar conexão (Owner ID do Igor)
+- ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
+- ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
+
+### Fase 3 — Base do mod ("DragonwildsQoL")
+- ⏳ 3.1 Esqueleto UE4SS Lua: carregamento de config (`config.json`), log, liga/desliga por módulo
+- ⏳ 3.2 Painel de configuração server-side (substitui o "menu de configurações", impossível no console): arquivo de config com recarga a quente + comandos de chat para o dono do servidor + (opcional) painel web local
+- ⏳ 3.3 Mapear classes do jogo (dump de objetos UE4SS): ciclo dia/noite, clima, estações de crafting, baús, portas, construção
+
+### Fase 4 — Módulos do mod (cada um com chave on/off)
+| # | Função | Viabilidade inicial | Status |
+|---|---|---|---|
+| 4.1 | Duração do dia e da noite | Provável (servidor controla o tempo) | ⏳ |
+| 4.2 | Duração do amanhecer/entardecer | Provável, depende da curva de tempo | ⏳ |
+| 4.3 | Frequência de chuva e raios | Provável se o clima for decidido no servidor | ⏳ |
+| 4.4 | Baús ligados a estações de processamento | Possível (lógica de inventário no servidor) | ⏳ |
+| 4.5 | Enviar produtos prontos ao armazenamento | Possível | ⏳ |
+| 4.6 | Puxar ingredientes e combustível dos baús | Possível | ⏳ |
+| 4.7 | Interface de receitas/quantidades | ❌ no console como tela nova; alternativa: comando de chat ou página web | ⏳ |
+| 4.8 | Portas automáticas por proximidade (só jogadores) | Possível se o estado da porta replica | ⏳ |
+| 4.9 | Construção em qualquer ângulo/posição | Arriscado: validação pode ser do cliente; risco de save com peças "ilegais" — avaliar antes | ⏳ |
+| 4.10 | Tags de categoria nos baús | Possível (bloqueio no servidor); lista de categorias automática + ajuste manual | ⏳ |
+| 4.11 | Limite de estabilidade de construção | Provável (valor de config/tabela do servidor) | ⏳ |
+| 4.12 | Menu de configurações no jogo | ❌ no console; substituído pela 3.2 | ⏳ |
+
+### Fase 5 — Testes e segurança
+- ⏳ 5.1 Testar cada módulo com backup antes; testar desligar o mod e o mundo continuar abrindo
+- ⏳ 5.2 Testar com o jogo atualizado (mod deve falhar "fechado": desliga sozinho se não achar a classe)
+
+### Fase 6 — Entrega
+- ⏳ 6.1 Pacote de instalação para o host (Docker/OrbStack, Linux) + README em pt-BR
+- ⏳ 6.2 Avaliar outras plataformas (Windows nativo, hospedagens tipo Shockbyte/Bisect que já oferecem UE4SS)
+- ⏳ 6.3 Commit no GitHub `IgorTabosa/Mod_Runescape`
+
+## Registro
+- 2026-12-16: Plano criado. PC: Windows 10 Pro 19045, 16 GB RAM, virtualização ligada no firmware, WSL não instalado, Git não instalado, 91 GB livres no D:.
