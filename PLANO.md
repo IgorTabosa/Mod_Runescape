@@ -54,7 +54,7 @@
 ### Fase 2 — Servidor dedicado de teste
 - ✅ 2.1 Servidor oficial baixado via SteamCMD (app 4019830, buildid 27267061): `/srv/rsdw/linux` e `/srv/rsdw/windows` no Ubuntu (ver `server/README.md`)
 - 🔄 2.2 Servidor Linux de teste rodando (`server/iniciar-linux.sh`, usuário `rsdw`, backup antes de iniciar), sessão registrada no EOS com o Owner ID. Config fica em `Saved/Config/LinuxServer/` (não `Linux/`). Xbox achou o mundo mas não entrou → criado `linux/repasse-udp.ps1` (repasse UDP 7777/8888 Windows→WSL) + regra de firewall. Falta: encaminhamento no roteador para 192.168.1.12 e novo teste
-- ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
+- ✅ 2.3 Build Windows roda sob Wine 9.0 no Ubuntu (`server/iniciar-windows-wine.sh`) e carrega o mundo. UE4SS v4.0.0 carrega via proxy próprio `version.dll` (`server/proxy-version/`), porque o `dwmapi.dll` padrão não é carregado pelo servidor headless. (Falta: rodar dentro de container Docker igual ao host)
 - ⏳ 2.3b Provar Trilha B no Mac M4 do host (Wine sob Rosetta) com mod mínimo só de log. Se falhar: entregar só Trilha A e oferecer servidor Windows/hospedagem
 - ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
 
@@ -62,7 +62,7 @@
 - ✅ 3.1 Esqueleto UE4SS Lua em `mods/DragonwildsQoL` (config.json com recarga a quente, log, liga/desliga por módulo, falha fechada, `estado.txt`). Módulos ainda vazios até a 3.3. Parser JSON testado (`mods/testes`)
 - 🔄 3.2a `mods/telegram/rsdw_mod_cmds.py`: comandos `/mod` (grupo: ligar/desligar, dia, noite; host: `set`, `padrao`), com limites de valores. Testado. Falta plugar no bot do host
 - ⏳ 3.2 Configuração pelo **Telegram** (substitui o menu no jogo, impossível no console): `config.json` com recarga a quente, lido pelo mod; o bot do Telegram edita esse arquivo. Comandos básicos (ligar/desligar módulos, duração do dia/noite) para o grupo; opções avançadas restritas ao host. Sem painel web.
-- ⏳ 3.3 Mapear classes do jogo (dump de objetos UE4SS): ciclo dia/noite, clima, estações de crafting, baús, portas, construção
+- 🔄 3.3 Dump feito; classes principais anotadas em `jogo/MAPA_CLASSES.md` (tempo, clima, estações, baús, portas). Falta: porta construída pelo jogador e dados de estabilidade
 
 ### Fase 4 — Módulos do mod (cada um com chave on/off)
 | # | Função | Viabilidade (pesquisa) | Status |
@@ -98,3 +98,4 @@
 - 2026-12-16: SteamCMD + servidor oficial (Linux e Windows) baixados. Esqueleto do mod e comandos /mod do Telegram criados e testados. Aguardando Owner ID do Igor.
 - 2026-12-16: Servidor Linux de teste subiu com o Owner ID; join code gerado. Caminho real do ini: Saved/Config/LinuxServer/.
 - 2026-12-16: Xbox não conecta ao servidor de teste: nenhum pacote chega ao PC. Indício de CGNAT do provedor (salto 100.66.16.1). Igor vai checar o IP WAN do roteador; alternativa: testar com console no servidor do host no fim.
+- 2026-12-16: UE4SS funcionando no servidor Windows sob Wine (proxy version.dll). Dump de classes feito e mapa em jogo/MAPA_CLASSES.md. Dia/noite: AInGameTimeActor.RealTimeMinutesPerInGameDay; clima: pesos em UWeatherSystemSetupDataAsset.
