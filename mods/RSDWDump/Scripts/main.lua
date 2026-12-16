@@ -35,3 +35,23 @@ LoopAsync(15000, function()
   local a = sonda("t=" .. (n * 15) .. "s")
   return n >= 40
 end)
+
+-- Sonda do clima: lista perfis e pesos (uma vez, 90 s após iniciar), e de novo aos 150 s.
+local function sonda_clima(rotulo)
+  local perfis = FindAllOf("DynamicWeatherProfile") or {}
+  print(string.format("[RSDWDump] clima %s: %d perfis\n", rotulo, #perfis))
+  for _, p in ipairs(perfis) do
+    local partes = {}
+    p.WeatherEntries:ForEach(function(i, elem)
+      local e = elem:get()
+      partes[#partes + 1] = tostring(e.WeatherToProvide) .. ":" .. tostring(e.WeightedProbability)
+    end)
+    print("[RSDWDump]   " .. p:GetFullName() .. " -> " .. table.concat(partes, " ") .. "\n")
+  end
+  local regs = FindAllOf("DynamicRegionalWeather") or {}
+  for _, r in ipairs(regs) do
+    print("[RSDWDump]   regiao " .. r:GetFullName() .. " clima=" .. tostring(r.WeatherType) .. "\n")
+  end
+end
+ExecuteWithDelay(90000, function() pcall(sonda_clima, "90s") end)
+ExecuteWithDelay(150000, function() pcall(sonda_clima, "150s") end)

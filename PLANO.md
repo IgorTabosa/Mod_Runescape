@@ -69,7 +69,7 @@
 |---|---|---|---|
 | 4.1 | Duração do dia e da noite | 🟢 Feito e testado no servidor (sem pulo no relógio). Falta ver no console | ✅ servidor |
 | 4.2 | Duração do amanhecer/entardecer | Descartado pelo Igor (16/12): entra na duração do dia/noite | ❌ |
-| 4.3 | Frequência de chuva e raios | 🟡 Trilha B, se o clima for sorteado no servidor | ⏳ |
+| 4.3 | Frequência de chuva e raios | 🟢 Feito e testado no servidor (pesos dos perfis DWP_*; restaura ao desligar; nunca zera um perfil) | ✅ servidor |
 | 4.4 | Baús ligados a estações de processamento | 🟢 Trilha B (estende o baú Linked vanilla às estações de processamento) | ⏳ |
 | 4.5 | Enviar produtos prontos ao armazenamento | 🟢 Trilha B | ⏳ |
 | 4.6 | Puxar ingredientes e combustível dos baús | 🟢 Trilha B (respeitar baús Private) | ⏳ |
@@ -100,3 +100,4 @@
 - 2026-12-16: Xbox não conecta ao servidor de teste: nenhum pacote chega ao PC. Indício de CGNAT do provedor (salto 100.66.16.1). Igor vai checar o IP WAN do roteador; alternativa: testar com console no servidor do host no fim.
 - 2026-12-16: UE4SS funcionando no servidor Windows sob Wine (proxy version.dll). Dump de classes feito e mapa em jogo/MAPA_CLASSES.md. Dia/noite: AInGameTimeActor.RealTimeMinutesPerInGameDay; clima: pesos em UWeatherSystemSetupDataAsset.
 - 2026-12-16: Módulo tempo pronto e testado no servidor: dia e noite com durações separadas, sem pulo no relógio (ajusta StoredTime ao trocar RealTimeMinutesPerInGameDay). Amanhecer/entardecer descartado pelo Igor.
+- 2026-12-16: Módulo clima pronto e testado: multiplica pesos de chuva (Rain_Light/Heavy/Storm) e raios (Rain_LightningStorm) nos UDynamicWeatherProfile; desligar restaura. Estações/portas/estabilidade precisam de um mundo com construções para testar (mundo de teste está vazio).
