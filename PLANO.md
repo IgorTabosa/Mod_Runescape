@@ -34,7 +34,8 @@
 - 🔄 0.2 Ler `pesquisa/PESQUISA.md` e ajustar este plano
 
 ### Fase 1 — Ambiente local Linux (Windows 10, este PC) 
-- ⏳ 1.1 Instalar Git para Windows (escopo de usuário)
+- ✅ 1.1 Instalar Git para Windows (repositório local ligado a `origin/main`)
+- ⛔ 1.1b Primeiro `git push`: o Igor precisa rodar uma vez no terminal dele para fazer login no GitHub
 - ⛔ 1.2 Ativar WSL2 + Ubuntu 24.04 (**precisa de admin e reinício — aguardando OK do Igor**)
 - ⏳ 1.3 Instalar Docker Engine dentro do WSL2 (mesmo modelo do host: container amd64)
 - ⏳ 1.4 Documentar em `linux/README.md`
