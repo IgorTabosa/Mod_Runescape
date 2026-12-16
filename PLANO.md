@@ -90,3 +90,4 @@
 - 2026-12-16: Plano criado. PC: Windows 10 Pro 19045, 16 GB RAM, virtualização ligada no firmware, WSL não instalado, Git não instalado, 91 GB livres no D:.
 - 2026-12-16: Pesquisa concluída (`pesquisa/PESQUISA.md`): Linux só `.pak`; UE4SS só no build Windows (Wine); console OK em servidor modado desde 1.0.0.5; construção livre não recomendada; UI nova inviável no console → painel web.
 - 2026-12-16: WSL e VirtualMachinePlatform ativados via DISM; aguardando reinício. Push ao GitHub funcionando.
+- 2026-12-16: Decisões do Igor: descartados construção livre (4.9), tags de baú (4.10) e interface de receitas (4.7). Configuração via Telegram. Windows 10 é só bancada; alvo final é o Linux do Mac mini.
