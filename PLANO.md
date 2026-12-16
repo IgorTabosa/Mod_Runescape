@@ -97,3 +97,4 @@
 - 2026-12-16: Ubuntu 24.04 no WSL2 (disco em linux\instancia) e Docker instalados e testados.
 - 2026-12-16: SteamCMD + servidor oficial (Linux e Windows) baixados. Esqueleto do mod e comandos /mod do Telegram criados e testados. Aguardando Owner ID do Igor.
 - 2026-12-16: Servidor Linux de teste subiu com o Owner ID; join code gerado. Caminho real do ini: Saved/Config/LinuxServer/.
+- 2026-12-16: Xbox não conecta ao servidor de teste: nenhum pacote chega ao PC. Indício de CGNAT do provedor (salto 100.66.16.1). Igor vai checar o IP WAN do roteador; alternativa: testar com console no servidor do host no fim.
