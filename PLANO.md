@@ -24,19 +24,28 @@
 
 ## Fatos técnicos confirmados
 - Servidor dedicado: Steam app 4019830, gratuito, login anônimo, Windows e Linux ([guia oficial](https://dragonwilds.runescape.com/news/how-to-dedicated-servers)). Precisa do Owner ID para iniciar. Portas UDP 7777 (jogo) e 8888 (beacon).
-- Mods de servidor hoje usam **UE4SS**, que exige o **build Windows** do servidor. No Linux isso significa rodar o servidor Windows sob **Wine/Proton dentro do container**. A confirmar na pesquisa (`pesquisa/PESQUISA.md`).
+- **Confirmado na pesquisa** (`pesquisa/PESQUISA.md`): o servidor **Linux só carrega mods `.pak`** (trio `.pak`+`.utoc`+`.ucas` em `Content/Paks/~mods`). **UE4SS não roda no servidor Linux**, só no build Windows. Daí duas trilhas:
+  - **Trilha A** — `.pak` de dados, nativo no Linux: só muda valores (tabelas/curvas). Seguro.
+  - **Trilha B** — UE4SS Lua no build **Windows** do servidor sob **Wine** no container. Necessária para lógica nova (baús, portas, categorias, clima). **Precisa ser provada no Mac M4 (Wine + Rosetta) antes de investir nos módulos.**
+- Jogo 1.0.x em **Unreal Engine 5.6**. Ferramentas: FModel, retoc, UAssetGUI, UE 5.6, UE4SS, Wine, Docker, Python.
+- Servidor e consoles precisam estar em **1.0.0.5+** (corrigiu corrupção de save de console em servidor modado).
+- Já existe no jogo o **baú Linked** (~12 m) que alimenta bancadas de receita; o mod estende para estações de processamento.
+- **[a verificar]** imagem `ghcr.io/runescape/rsdw-dedicated` como "oficial da Jagex": o guia oficial só cita Steam. Pedir origem ao host.
+- **[a verificar]** sliders nativos de mundo personalizado (1.0, 40+): podem já cobrir dia/noite/estabilidade.
 - Consoles não carregam mods; só lógica do servidor afeta todos. Interface nova no cliente (menus, telas de receita) **não é possível** em console.
 
 ## Fases
 
 ### Fase 0 — Planejamento ✅
 - ✅ 0.1 Criar PLANO.md e pastas
-- 🔄 0.2 Ler `pesquisa/PESQUISA.md` e ajustar este plano
+- ✅ 0.2 Pesquisa concluída (`pesquisa/PESQUISA.md`) e plano ajustado (trilhas A/B, viabilidade)
+- ⏳ 0.3 Conferir a lista de sliders do mundo personalizado e a origem da imagem Docker do host
 
 ### Fase 1 — Ambiente local Linux (Windows 10, este PC) 
 - ✅ 1.1 Instalar Git para Windows (repositório local ligado a `origin/main`)
-- ⛔ 1.1b Primeiro `git push`: o Igor precisa rodar uma vez no terminal dele para fazer login no GitHub
-- ⛔ 1.2 Ativar WSL2 + Ubuntu 24.04 (**precisa de admin e reinício — aguardando OK do Igor**)
+- ✅ 1.1b Primeiro `git push` feito (login do GitHub salvo neste PC)
+- ✅ 1.2a Recursos WSL e Plataforma de Máquina Virtual ativados (OK do Igor em 16/12)
+- ⛔ 1.2b **Reiniciar o Windows**, depois rodar `linux\instalar-wsl.ps1` (atualiza o WSL, define v2, instala Ubuntu 24.04)
 - ⏳ 1.3 Instalar Docker Engine dentro do WSL2 (mesmo modelo do host: container amd64)
 - ⏳ 1.4 Documentar em `linux/README.md`
 
@@ -44,6 +53,7 @@
 - ⏳ 2.1 Baixar servidor oficial (SteamCMD, app 4019830) — build Linux e build Windows
 - ⏳ 2.2 Subir servidor Linux puro e validar conexão (Owner ID do Igor)
 - ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
+- ⏳ 2.3b Provar Trilha B no Mac M4 do host (Wine sob Rosetta) com mod mínimo só de log. Se falhar: entregar só Trilha A e oferecer servidor Windows/hospedagem
 - ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
 
 ### Fase 3 — Base do mod ("DragonwildsQoL")
@@ -52,20 +62,20 @@
 - ⏳ 3.3 Mapear classes do jogo (dump de objetos UE4SS): ciclo dia/noite, clima, estações de crafting, baús, portas, construção
 
 ### Fase 4 — Módulos do mod (cada um com chave on/off)
-| # | Função | Viabilidade inicial | Status |
+| # | Função | Viabilidade (pesquisa) | Status |
 |---|---|---|---|
-| 4.1 | Duração do dia e da noite | Provável (servidor controla o tempo) | ⏳ |
-| 4.2 | Duração do amanhecer/entardecer | Provável, depende da curva de tempo | ⏳ |
-| 4.3 | Frequência de chuva e raios | Provável se o clima for decidido no servidor | ⏳ |
-| 4.4 | Baús ligados a estações de processamento | Possível (lógica de inventário no servidor) | ⏳ |
-| 4.5 | Enviar produtos prontos ao armazenamento | Possível | ⏳ |
-| 4.6 | Puxar ingredientes e combustível dos baús | Possível | ⏳ |
-| 4.7 | Interface de receitas/quantidades | ❌ no console como tela nova; alternativa: comando de chat ou página web | ⏳ |
-| 4.8 | Portas automáticas por proximidade (só jogadores) | Possível se o estado da porta replica | ⏳ |
-| 4.9 | Construção em qualquer ângulo/posição | Arriscado: validação pode ser do cliente; risco de save com peças "ilegais" — avaliar antes | ⏳ |
-| 4.10 | Tags de categoria nos baús | Possível (bloqueio no servidor); lista de categorias automática + ajuste manual | ⏳ |
-| 4.11 | Limite de estabilidade de construção | Provável (valor de config/tabela do servidor) | ⏳ |
-| 4.12 | Menu de configurações no jogo | ❌ no console; substituído pela 3.2 | ⏳ |
+| 4.1 | Duração do dia e da noite | 🟢 Trilha B (A se a taxa estiver em tabela) | ⏳ |
+| 4.2 | Duração do amanhecer/entardecer | 🟡 Trilha B; testar suavidade visual no console | ⏳ |
+| 4.3 | Frequência de chuva e raios | 🟡 Trilha B, se o clima for sorteado no servidor | ⏳ |
+| 4.4 | Baús ligados a estações de processamento | 🟢 Trilha B (estende o baú Linked vanilla às estações de processamento) | ⏳ |
+| 4.5 | Enviar produtos prontos ao armazenamento | 🟢 Trilha B | ⏳ |
+| 4.6 | Puxar ingredientes e combustível dos baús | 🟢 Trilha B (respeitar baús Private) | ⏳ |
+| 4.7 | Interface de receitas/quantidades | 🔴 no console; 🟢 no painel web | ⏳ |
+| 4.8 | Portas automáticas por proximidade (só jogadores) | 🟢 Trilha B (filtra pawns com PlayerController) | ⏳ |
+| 4.9 | Construção em qualquer ângulo/posição | 🔴 recomendado **não fazer**: prévia/encaixe é do cliente (console continua vanilla) e peças fora do padrão podem cair/sumir do save se o mod parar | ⏳ |
+| 4.10 | Tags de categoria nos baús | 🟡 Trilha B: categoria automática (dados do item) + 1º item define a categoria do baú vazio + ajuste no painel web. Lista de 17 categorias em PESQUISA.md §7 | ⏳ |
+| 4.11 | Limite de estabilidade de construção | 🟡 Trilha A ou B; testar se a prévia do console aceita | ⏳ |
+| 4.12 | Menu de configurações no jogo | 🔴 no console; substituído pela 3.2 (painel web + config.json) | ⏳ |
 
 ### Fase 5 — Testes e segurança
 - ⏳ 5.1 Testar cada módulo com backup antes; testar desligar o mod e o mundo continuar abrindo
@@ -78,3 +88,5 @@
 
 ## Registro
 - 2026-12-16: Plano criado. PC: Windows 10 Pro 19045, 16 GB RAM, virtualização ligada no firmware, WSL não instalado, Git não instalado, 91 GB livres no D:.
+- 2026-12-16: Pesquisa concluída (`pesquisa/PESQUISA.md`): Linux só `.pak`; UE4SS só no build Windows (Wine); console OK em servidor modado desde 1.0.0.5; construção livre não recomendada; UI nova inviável no console → painel web.
+- 2026-12-16: WSL e VirtualMachinePlatform ativados via DISM; aguardando reinício. Push ao GitHub funcionando.
