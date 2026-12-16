@@ -15,6 +15,8 @@ local ARQ_PADRAO = PASTA_MOD .. "/config.default.json"
 local NOMES_MODULOS = { "tempo", "clima", "estacoes", "portas", "estabilidade" }
 local modulos = {}      -- nome -> tabela do módulo
 local desativados = {}  -- nome -> motivo (falhou na verificação)
+local tentativas = {}   -- nome -> vezes que as classes do jogo não apareceram
+local MAX_TENTATIVAS = 30 -- 30 x 10 s = 5 min: o mundo pode demorar a carregar
 local config = nil
 local assinatura_config = nil
 
@@ -61,8 +63,11 @@ local function aplicar(cfg)
             m.iniciar(opcoes); m.rodando = true
             log.info("módulo ligado: " .. nome)
           else
-            desativados[nome] = "classes do jogo não encontradas"
-            log.aviso("módulo desligado (jogo mudou?): " .. nome)
+            tentativas[nome] = (tentativas[nome] or 0) + 1
+            if tentativas[nome] >= MAX_TENTATIVAS then
+              desativados[nome] = "classes do jogo não encontradas"
+              log.aviso("módulo desligado (jogo mudou?): " .. nome)
+            end
           end
         elseif querer and m.rodando then
           m.atualizar(opcoes)
@@ -84,7 +89,10 @@ local function aplicar(cfg)
     for _, nome in ipairs(NOMES_MODULOS) do
       local m = modulos[nome]
       local st = desativados[nome] and ("erro: " .. desativados[nome])
-        or (m and m.rodando and "ligado") or "desligado"
+        or (m and m.rodando and "ligado")
+        or (tentativas[nome] and cfg and cfg.modulos and cfg.modulos[nome]
+            and cfg.modulos[nome].ativo == true and "aguardando o mundo carregar")
+        or "desligado"
       f:write(nome, "=", st, "\n")
     end
     f:close()

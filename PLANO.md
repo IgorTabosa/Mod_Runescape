@@ -74,10 +74,10 @@
 | 4.5 | Enviar produtos prontos ao armazenamento | 🟡 Mesmo módulo (4.4); falta testar | 🔄 |
 | 4.6 | Puxar ingredientes e combustível dos baús | 🟡 Mesmo módulo (4.4); ignora baús trancados; falta testar | 🔄 |
 | 4.7 | Interface de receitas/quantidades | Descartado pelo Igor (16/12) | ❌ |
-| 4.8 | Portas automáticas por proximidade (só jogadores) | 🟢 Trilha B (filtra pawns com PlayerController) | ⏳ |
+| 4.8 | Portas automáticas por proximidade (só jogadores) | 🟡 Código pronto (`modulos/portas.lua`: UHingeComponent.Server_TryToggling, só DominionPlayerCharacter com PlayerController, fecha só o que abriu); falta testar com portas | 🔄 |
 | 4.9 | Construção em qualquer ângulo/posição | Descartado pelo Igor (16/12): risco ao save | ❌ |
 | 4.10 | Tags de categoria nos baús | Descartado pelo Igor (16/12) | ❌ |
-| 4.11 | Limite de estabilidade de construção | 🟡 Trilha A ou B; testar se a prévia do console aceita | ⏳ |
+| 4.11 | Limite de estabilidade de construção | 🟡 Código pronto e ligando no servidor (DT_StabilityProfile: VerticalLoss/HorizontalLoss ÷ multiplicador, 19 perfis). Desligar só vale no reinício (peças podem cair). Falta: testar construindo e ver se a prévia do console aceita | 🔄 |
 | 4.12 | Menu de configurações | 🟢 via Telegram + config.json (3.2) | ⏳ |
 
 ### Fase 5 — Testes e segurança
@@ -103,3 +103,4 @@
 - 2026-12-16: Módulo clima pronto e testado: multiplica pesos de chuva (Rain_Light/Heavy/Storm) e raios (Rain_LightningStorm) nos UDynamicWeatherProfile; desligar restaura. Estações/portas/estabilidade precisam de um mundo com construções para testar (mundo de teste está vazio).
 - 2026-12-16: Módulo estacoes escrito (não testado: mundo vazio). Todo acesso a objetos do jogo passou para ExecuteInGameThread. Pedido ao Igor: cópia do mundo do host para testar estações/portas/estabilidade.
 - 2026-12-16: Imagem Docker do servidor com mods funcionando no PC (precisa de -nosound e placa de som nula /etc/asound.conf dentro do container).
+- 2026-12-16: Módulos portas e estabilidade escritos; os 5 módulos ligam juntos no servidor de teste. main.lua agora espera até 5 min o mundo carregar antes de dar erro de classe. Docker: container precisa de `-nosound` e de /etc/asound.conf nulo (senão o áudio do Wine derruba o servidor). PRÓXIMO: testar estações/portas/estabilidade com a cópia do mundo do host; testar a imagem no Mac M4; plugar /mod no bot do host.

@@ -40,7 +40,7 @@ LIMITES = {
     "chuva_multiplicador": (0, 5), "raios_multiplicador": (0, 5),
     "raio_metros": (2, 30), "minimo_combustivel": (0, 100),
     "distancia_metros": (1, 10), "fechar_apos_segundos": (1, 30),
-    "multiplicador_limite": (0.5, 5), "recarregar_a_cada_segundos": (5, 300),
+    "multiplicador_limite": (1, 5), "recarregar_a_cada_segundos": (5, 300),
 }
 
 
@@ -106,7 +106,11 @@ def tratar_comando(texto, eh_host=False):
                 return "Módulo desconhecido. Use: " + ", ".join(NOMES)
             cfg["modulos"][mod]["ativo"] = cmd == "ligar"
             _gravar(cfg)
-            return "%s %s. Vale em até 10 s." % (NOMES[mod], "ligado" if cmd == "ligar" else "desligado")
+            msg = "%s %s. Vale em até 10 s." % (NOMES[mod], "ligado" if cmd == "ligar" else "desligado")
+            if mod == "estabilidade" and cmd == "desligar":
+                msg = ("Limite de estabilidade desligado. Os valores normais só voltam quando o servidor "
+                       "reiniciar. ATENÇÃO: peças construídas além do limite normal podem cair nesse reinício.")
+            return msg
         if cmd in ("dia", "noite") and len(args) == 2:
             chave = cmd + "_minutos"
             cfg["modulos"]["tempo"][chave] = _numero(args[1], chave)
