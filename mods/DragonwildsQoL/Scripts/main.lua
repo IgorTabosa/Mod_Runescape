@@ -104,11 +104,14 @@ end
 log.info("DragonwildsQoL iniciado em " .. PASTA_MOD)
 
 local intervalo_ms = 10000
+-- O laço roda fora do jogo; todo acesso a objetos do jogo vai para a thread do jogo.
 LoopAsync(intervalo_ms, function()
-  if not servidor_dedicado() then return false end
-  config = carregar_config()
-  if config and config.log_detalhado ~= nil then log.detalhado = config.log_detalhado end
-  local ok, err = pcall(aplicar, config)
-  if not ok then log.erro("falha ao aplicar configuração: " .. tostring(err)) end
+  ExecuteInGameThread(function()
+    if not servidor_dedicado() then return end
+    config = carregar_config()
+    if config and config.log_detalhado ~= nil then log.detalhado = config.log_detalhado end
+    local ok, err = pcall(aplicar, config)
+    if not ok then log.erro("falha ao aplicar configuração: " .. tostring(err)) end
+  end)
   return false -- continua o loop
 end)

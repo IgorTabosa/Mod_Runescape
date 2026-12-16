@@ -81,8 +81,10 @@ local function iniciar_laco()
   -- Confere a cada 5 s se virou dia/noite. Barato: só lê 4 valores.
   LoopAsync(5000, function()
     if not M.rodando then laco_ativo = false; return true end
-    local ok, err = pcall(aplicar)
-    if not ok then M.log.erro("tempo: " .. tostring(err)) end
+    ExecuteInGameThread(function()
+      local ok, err = pcall(aplicar)
+      if not ok then M.log.erro("tempo: " .. tostring(err)) end
+    end)
     return false
   end)
 end
