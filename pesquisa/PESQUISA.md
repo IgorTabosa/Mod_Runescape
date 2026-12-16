@@ -75,7 +75,7 @@ Fonte principal: **RuneScape: Dragonwilds Community Modding Guidelines** (legal.
 
 | Caminho (relativo à pasta do servidor) | Para quê | Mexer? |
 |---|---|---|
-| `RSDragonwilds/Saved/Config/Linux/DedicatedServer.ini` (Windows: `.../WindowsServer/`) | Config, seção `[/Script/Dominion.DedicatedServerSettings]`: `OwnerId`, `ServerName`, `DefaultWorldName`, `AdminPassword`, `WorldPassword`, `ServerGuid` (não editar), `PlatformPolicy=Crossplay` (1.0) | Sim (só valores) |
+| `RSDragonwilds/Saved/Config/LinuxServer/DedicatedServer.ini` (corrigido no teste) (Windows: `.../WindowsServer/`) | Config, seção `[/Script/Dominion.DedicatedServerSettings]`: `OwnerId`, `ServerName`, `DefaultWorldName`, `AdminPassword`, `WorldPassword`, `ServerGuid` (não editar), `PlatformPolicy=Crossplay` (1.0) | Sim (só valores) |
 | `RSDragonwilds/Saved/SaveGames/` | Mundo e personagens | **Só backup.** Nunca escrever dados do mod aqui |
 | `RSDragonwilds/Saved/Logs/RSDragonwilds.log` | Log (útil para ver mods carregando) | Ler |
 | `RSDragonwilds/Content/Paks/*.pak/.utoc/.ucas` | Conteúdo original | **Nunca alterar** |

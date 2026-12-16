@@ -53,7 +53,7 @@
 
 ### Fase 2 — Servidor dedicado de teste
 - ✅ 2.1 Servidor oficial baixado via SteamCMD (app 4019830, buildid 27267061): `/srv/rsdw/linux` e `/srv/rsdw/windows` no Ubuntu (ver `server/README.md`)
-- ⏳ 2.2 Subir servidor Linux puro e validar conexão (Owner ID do Igor)
+- 🔄 2.2 Servidor Linux de teste rodando (`server/iniciar-linux.sh`, usuário `rsdw`, backup antes de iniciar), sessão registrada no EOS com o Owner ID. Config fica em `Saved/Config/LinuxServer/` (não `Linux/`). Falta: Xbox do Igor conectar (rede NAT do WSL2 pode bloquear)
 - ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
 - ⏳ 2.3b Provar Trilha B no Mac M4 do host (Wine sob Rosetta) com mod mínimo só de log. Se falhar: entregar só Trilha A e oferecer servidor Windows/hospedagem
 - ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
@@ -96,3 +96,4 @@
 - 2026-12-16: Decisões do Igor: descartados construção livre (4.9), tags de baú (4.10) e interface de receitas (4.7). Configuração via Telegram. Windows 10 é só bancada; alvo final é o Linux do Mac mini.
 - 2026-12-16: Ubuntu 24.04 no WSL2 (disco em linux\instancia) e Docker instalados e testados.
 - 2026-12-16: SteamCMD + servidor oficial (Linux e Windows) baixados. Esqueleto do mod e comandos /mod do Telegram criados e testados. Aguardando Owner ID do Igor.
+- 2026-12-16: Servidor Linux de teste subiu com o Owner ID; join code gerado. Caminho real do ini: Saved/Config/LinuxServer/.
