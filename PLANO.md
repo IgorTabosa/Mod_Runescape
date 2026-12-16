@@ -5,11 +5,12 @@
 
 ## Regras do projeto (não negociáveis)
 1. Mods **só no servidor** (server-side). Xbox Series S e PS5 não rodam mods de cliente.
-2. Tem que funcionar no servidor **Linux** do host (Docker amd64 no OrbStack, Mac mini M4, imagem `ghcr.io/runescape/rsdw-dedicated`).
+2. **Produto final = servidor Linux do host** (Mac mini M4, container Docker amd64 no OrbStack sob Rosetta, imagem `ghcr.io/runescape/rsdw-dedicated`, ver `especificacao.md`). O Linux no WSL2 deste PC Windows 10 é **só bancada de teste**: nada pode depender de algo que exista só aqui.
 3. Nunca quebrar o jogo nem o save: **backup do mundo antes de todo teste**; cada mod liga/desliga por config.
 4. Só fontes legítimas: servidor dedicado oficial (Steam app **4019830**, login anônimo) e a cópia do jogo comprada. **Nada de build "da comunidade" pirata/crackeada.**
 5. Respeitar as regras da Jagex: nada que mexa em conta, anticheat, microtransações ou servidores oficiais. Tudo roda só no servidor privado do grupo.
 6. Fácil de instalar em outra máquina: scripts + README + config de exemplo.
+7. **Configuração pelo grupo do Telegram** (decisão do Igor, 16/12): comandos simples para o grupo e opções avançadas fáceis para o host. Aproveitar o bot de Telegram que o host já roda (Python 3.9, só biblioteca padrão).
 
 ## Estrutura de pastas
 | Pasta | Conteúdo |
@@ -58,7 +59,7 @@
 
 ### Fase 3 — Base do mod ("DragonwildsQoL")
 - ⏳ 3.1 Esqueleto UE4SS Lua: carregamento de config (`config.json`), log, liga/desliga por módulo
-- ⏳ 3.2 Painel de configuração server-side (substitui o "menu de configurações", impossível no console): arquivo de config com recarga a quente + comandos de chat para o dono do servidor + (opcional) painel web local
+- ⏳ 3.2 Configuração pelo **Telegram** (substitui o menu no jogo, impossível no console): `config.json` com recarga a quente, lido pelo mod; o bot do Telegram edita esse arquivo. Comandos básicos (ligar/desligar módulos, duração do dia/noite) para o grupo; opções avançadas restritas ao host. Sem painel web.
 - ⏳ 3.3 Mapear classes do jogo (dump de objetos UE4SS): ciclo dia/noite, clima, estações de crafting, baús, portas, construção
 
 ### Fase 4 — Módulos do mod (cada um com chave on/off)
@@ -70,19 +71,19 @@
 | 4.4 | Baús ligados a estações de processamento | 🟢 Trilha B (estende o baú Linked vanilla às estações de processamento) | ⏳ |
 | 4.5 | Enviar produtos prontos ao armazenamento | 🟢 Trilha B | ⏳ |
 | 4.6 | Puxar ingredientes e combustível dos baús | 🟢 Trilha B (respeitar baús Private) | ⏳ |
-| 4.7 | Interface de receitas/quantidades | 🔴 no console; 🟢 no painel web | ⏳ |
+| 4.7 | Interface de receitas/quantidades | Descartado pelo Igor (16/12) | ❌ |
 | 4.8 | Portas automáticas por proximidade (só jogadores) | 🟢 Trilha B (filtra pawns com PlayerController) | ⏳ |
-| 4.9 | Construção em qualquer ângulo/posição | 🔴 recomendado **não fazer**: prévia/encaixe é do cliente (console continua vanilla) e peças fora do padrão podem cair/sumir do save se o mod parar | ⏳ |
-| 4.10 | Tags de categoria nos baús | 🟡 Trilha B: categoria automática (dados do item) + 1º item define a categoria do baú vazio + ajuste no painel web. Lista de 17 categorias em PESQUISA.md §7 | ⏳ |
+| 4.9 | Construção em qualquer ângulo/posição | Descartado pelo Igor (16/12): risco ao save | ❌ |
+| 4.10 | Tags de categoria nos baús | Descartado pelo Igor (16/12) | ❌ |
 | 4.11 | Limite de estabilidade de construção | 🟡 Trilha A ou B; testar se a prévia do console aceita | ⏳ |
-| 4.12 | Menu de configurações no jogo | 🔴 no console; substituído pela 3.2 (painel web + config.json) | ⏳ |
+| 4.12 | Menu de configurações | 🟢 via Telegram + config.json (3.2) | ⏳ |
 
 ### Fase 5 — Testes e segurança
 - ⏳ 5.1 Testar cada módulo com backup antes; testar desligar o mod e o mundo continuar abrindo
 - ⏳ 5.2 Testar com o jogo atualizado (mod deve falhar "fechado": desliga sozinho se não achar a classe)
 
 ### Fase 6 — Entrega
-- ⏳ 6.1 Pacote de instalação para o host (Docker/OrbStack, Linux) + README em pt-BR
+- ⏳ 6.1 Pacote de instalação para o host (Docker/OrbStack no Mac mini M4, Linux amd64 sob Rosetta) + integração com o bot do Telegram + README em pt-BR
 - ⏳ 6.2 Avaliar outras plataformas (Windows nativo, hospedagens tipo Shockbyte/Bisect que já oferecem UE4SS)
 - ⏳ 6.3 Commit no GitHub `IgorTabosa/Mod_Runescape`
 
