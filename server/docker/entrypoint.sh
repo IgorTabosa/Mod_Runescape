@@ -45,7 +45,9 @@ if [ "$MODS" = "1" ]; then
   cp -r /opt/mods/DragonwildsQoL "$U/Mods/"
   grep -q '^DragonwildsQoL :' "$M" || sed -i '1i DragonwildsQoL : 1' "$M"
   # Config fica fora da pasta do jogo, num volume, para o bot editar.
+  cp /opt/mods/DragonwildsQoL/config.default.json /data/config/config.default.json  # usado pelo /mod padrao
   [ -f /data/config/config.json ] || cp /opt/mods/DragonwildsQoL/config.default.json /data/config/config.json
+  chmod 644 /data/config/*.json
   ln -sf /data/config/config.json "$U/Mods/DragonwildsQoL/config.json"
   touch /data/config/estado.txt
   ln -sf /data/config/estado.txt "$U/Mods/DragonwildsQoL/estado.txt"

@@ -53,6 +53,7 @@ def _ler():
 def _gravar(cfg):
     # Grava de forma atômica para o mod nunca ler um arquivo pela metade.
     fd, tmp = tempfile.mkstemp(dir=PASTA_MOD, suffix=".tmp")
+    os.chmod(tmp, 0o644)  # o servidor (outro usuário, dentro do container) precisa ler
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(cfg, f, ensure_ascii=False, indent=2)
     os.replace(tmp, ARQ_CONFIG)
