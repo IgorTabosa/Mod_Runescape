@@ -55,10 +55,52 @@ local function espaco(inv, item_data)
   return (ok and tonumber(v)) or 0
 end
 
-local function mover(de, slot, para, qtd)
+-- Slot de destino: primeiro uma pilha do mesmo item com espaço, senão o primeiro slot vazio.
+local function slot_destino(inv, item)
+  -- O próprio jogo diz se cabe mais desse item (GetStackSize é o tamanho atual da pilha, não o máximo).
+  if espaco(inv, item.ItemData) <= 0 then return nil end
+  local nome = item.ItemData:GetFullName()
+  local vazio, mesmo, max = nil, nil, tonumber(inv.MaxSlotCount) or 0
+  local ocupados = {}
+  inv.ItemSlots:ForEach(function(i, elem)
+    local it = elem:get()
+    if valido(it) and valido(it.ItemData) and (it.Count or 0) > 0 then
+      ocupados[i - 1] = true
+      if not mesmo and it.ItemData:GetFullName() == nome then
+        mesmo = i - 1
+      end
+    end
+  end)
+  if mesmo then return mesmo end
+  for s = 0, max - 1 do
+    if not ocupados[s] then vazio = s; break end
+  end
+  return vazio
+end
+
+local function contar_slot(inv, slot)
+  local n = 0
+  pcall(function()
+    local it = inv.ItemSlots[slot + 1]
+    if valido(it) then n = it.Count or 0 end
+  end)
+  return n
+end
+
+local function mover(de, slot, para, qtd, item)
   if qtd <= 0 then return 0 end
-  de:MoveItem(slot, para, -1, nil, qtd)
-  return qtd
+  local alvo = slot_destino(para, item)
+  if alvo == nil then
+    M.log.debug(string.format("estacoes: sem slot em %s (MaxSlotCount=%s)",
+      para:GetOwner():GetFName():ToString(), tostring(para.MaxSlotCount)))
+    return 0
+  end
+  local antes = contar_slot(de, slot)
+  de:MoveItem(slot, para, alvo, nil, qtd)
+  local movido = antes - contar_slot(de, slot)
+  M.log.debug(string.format("estacoes: %d de %d (slot %d -> %d) de %s para %s", movido, qtd, slot, alvo,
+    de:GetOwner():GetFName():ToString(), para:GetOwner():GetFName():ToString()))
+  return math.max(movido, 0)
 end
 
 -- Baús linkáveis, destrancados, perto de `pos`.
@@ -69,7 +111,8 @@ local function baus_perto(pos, raio_cm, dono_estacao)
     if valido(link) and link.bIsLinkable and not link.bIsLocked then
       local bau = link:GetOwner()
       if valido(bau) and bau ~= dono_estacao then
-        local inv = bau:GetComponentByClass(CLASSE_INV)
+        local okc, inv = pcall(function() return bau:GetComponentByClass(CLASSE_INV) end)
+        if not okc then inv = nil end
         if valido(inv) and distancia2(bau:K2_GetActorLocation(), pos) <= r2 then
           lista[#lista + 1] = inv
         end
@@ -83,7 +126,10 @@ local function puxar_combustivel(est, baus, minimo)
   local fuel = est.Fuel
   if not valido(fuel) then return end
   local atual = 0
-  for _, s in ipairs(itens(fuel)) do atual = atual + s.item.Count end
+  -- Conta só o que é combustível de verdade (a fogueira guarda cinza no mesmo inventário).
+  for _, s in ipairs(itens(fuel)) do
+    if est:IsFuelValid(s.item.ItemData) then atual = atual + s.item.Count end
+  end
   local falta = minimo - atual
   for _, bau in ipairs(baus) do
     if falta <= 0 then return end
@@ -91,7 +137,7 @@ local function puxar_combustivel(est, baus, minimo)
       if falta <= 0 then return end
       if est:IsFuelValid(s.item.ItemData) then
         local q = math.min(falta, s.item.Count, espaco(fuel, s.item.ItemData))
-        falta = falta - mover(bau, s.slot, fuel, q)
+        falta = falta - mover(bau, s.slot, fuel, q, s.item)
       end
     end
   end
@@ -99,7 +145,9 @@ end
 
 local function puxar_ingredientes(est, baus)
   local res = est.Resources
-  local receita = valido(est.CurrentRecipe) and est.CurrentRecipe or est.LastValidRecipe
+  -- Só a receita que um jogador escolheu; sem receita, a estação não puxa nada (evita esvaziar baús
+  -- em várias estações paradas).
+  local receita = est.CurrentRecipe
   if not valido(res) or not valido(receita) then return end
   receita.ItemsConsumed:ForEach(function(_, elem)
     local c = elem:get()
@@ -111,7 +159,7 @@ local function puxar_ingredientes(est, baus)
       for _, s in ipairs(itens(bau)) do
         if falta <= 0 then break end
         if s.item.ItemData:GetFullName() == dado:GetFullName() then
-          falta = falta - mover(bau, s.slot, res, math.min(falta, s.item.Count))
+          falta = falta - mover(bau, s.slot, res, math.min(falta, s.item.Count), s.item)
         end
       end
     end
@@ -128,7 +176,7 @@ local function enviar_produtos(est, baus)
     for _, bau in ipairs(baus) do
       if resta <= 0 then break end
       local q = math.min(resta, espaco(bau, dado))
-      if q > 0 then resta = resta - mover(out, s.slot, bau, q) end
+      if q > 0 then resta = resta - mover(out, s.slot, bau, q, s.item) end
     end
   end
 end
@@ -144,8 +192,9 @@ local function ciclo()
         if not valido(dono) then return end
         local baus = baus_perto(dono:K2_GetActorLocation(), raio_cm, dono)
         if #baus == 0 then return end
-        if op.puxar_combustivel ~= false then puxar_combustivel(est, baus, tonumber(op.minimo_combustivel) or 5) end
-        if op.puxar_ingredientes ~= false then puxar_ingredientes(est, baus) end
+        local tem_receita = valido(est.CurrentRecipe)
+        if tem_receita and op.puxar_combustivel ~= false and est:RequiresFuel() then puxar_combustivel(est, baus, tonumber(op.minimo_combustivel) or 5) end
+        if tem_receita and op.puxar_ingredientes ~= false then puxar_ingredientes(est, baus) end
         if op.enviar_produtos ~= false then enviar_produtos(est, baus) end
       end)
       if not ok then M.log.debug("estacoes: " .. tostring(err)) end

@@ -70,9 +70,9 @@
 | 4.1 | Duração do dia e da noite | 🟢 Feito e testado no servidor (sem pulo no relógio). Falta ver no console | ✅ servidor |
 | 4.2 | Duração do amanhecer/entardecer | Descartado pelo Igor (16/12): entra na duração do dia/noite | ❌ |
 | 4.3 | Frequência de chuva e raios | 🟢 Feito e testado no servidor (pesos dos perfis DWP_*; restaura ao desligar; nunca zera um perfil) | ✅ servidor |
-| 4.4 | Baús ligados a estações de processamento | 🟡 Código pronto (`modulos/estacoes.lua`, usa MoveItem do jogo); falta testar num mundo com construções | 🔄 |
-| 4.5 | Enviar produtos prontos ao armazenamento | 🟡 Mesmo módulo (4.4); falta testar | 🔄 |
-| 4.6 | Puxar ingredientes e combustível dos baús | 🟡 Mesmo módulo (4.4); ignora baús trancados; falta testar | 🔄 |
+| 4.4 | Baús ligados a estações de processamento | 🟢 Testado com o mundo do host: puxa ingredientes da receita escolhida dos baús a até 12 m (ex.: 26 retalhos de pele do baú para o curtume). Usa MoveItem com slot de destino explícito (-1 não funciona) | ✅ servidor |
+| 4.5 | Enviar produtos prontos ao armazenamento | 🟡 Código pronto; sem jogador conectado o tempo do mundo para e a estação não produz, então só dá para testar com alguém no servidor | 🔄 |
+| 4.6 | Puxar ingredientes e combustível dos baús | 🟡 Ingredientes ✅ testado. Combustível: código pronto (conta só combustível válido, ignora cinza), falta testar com jogador | 🔄 |
 | 4.7 | Interface de receitas/quantidades | Descartado pelo Igor (16/12) | ❌ |
 | 4.8 | Portas automáticas por proximidade (só jogadores) | 🟡 Código pronto (`modulos/portas.lua`: UHingeComponent.Server_TryToggling, só DominionPlayerCharacter com PlayerController, fecha só o que abriu); falta testar com portas | 🔄 |
 | 4.9 | Construção em qualquer ângulo/posição | Descartado pelo Igor (16/12): risco ao save | ❌ |
@@ -104,3 +104,4 @@
 - 2026-12-16: Módulo estacoes escrito (não testado: mundo vazio). Todo acesso a objetos do jogo passou para ExecuteInGameThread. Pedido ao Igor: cópia do mundo do host para testar estações/portas/estabilidade.
 - 2026-12-16: Imagem Docker do servidor com mods funcionando no PC (precisa de -nosound e placa de som nula /etc/asound.conf dentro do container).
 - 2026-12-16: Módulos portas e estabilidade escritos; os 5 módulos ligam juntos no servidor de teste. main.lua agora espera até 5 min o mundo carregar antes de dar erro de classe. Docker: container precisa de `-nosound` e de /etc/asound.conf nulo (senão o áudio do Wine derruba o servidor). PRÓXIMO: testar estações/portas/estabilidade com a cópia do mundo do host; testar a imagem no Mac M4; plugar /mod no bot do host.
+- 2026-12-16: Cópia do mundo do host (MundoDeAmigos) testada no servidor de teste: 47 estações, 59 baús (BP_BaseBuilding_Crate_C / Chest_Small_C), 68 portas (BP_T1_Door_C com HingeComponent). Estações puxam ingredientes ✅. Com 0 jogadores o relógio do mundo fica parado, então produção, portas e construção só podem ser testadas com alguém conectado. Estações só agem com receita escolhida (CurrentRecipe). Original do mundo em /srv/rsdw/backups/mundo-host e backups/mundo-host (fora do git). Nota UE4SS: vários ExecuteWithDelay no mesmo mod deram "Ref was not function"; use um LoopAsync com agenda.
