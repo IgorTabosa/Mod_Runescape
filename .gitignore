@@ -13,3 +13,6 @@ linux/*.tar
 *.utoc
 .env
 linux/instancia/
+mods/DragonwildsQoL/config.json
+mods/DragonwildsQoL/estado.txt
+__pycache__/

@@ -52,14 +52,15 @@
 - ✅ 1.4 Documentar em `linux/README.md`
 
 ### Fase 2 — Servidor dedicado de teste
-- ⏳ 2.1 Baixar servidor oficial (SteamCMD, app 4019830) — build Linux e build Windows
+- ✅ 2.1 Servidor oficial baixado via SteamCMD (app 4019830, buildid 27267061): `/srv/rsdw/linux` e `/srv/rsdw/windows` no Ubuntu (ver `server/README.md`)
 - ⏳ 2.2 Subir servidor Linux puro e validar conexão (Owner ID do Igor)
 - ⏳ 2.3 Subir build Windows sob Wine + UE4SS em container Linux; validar que o mundo carrega
 - ⏳ 2.3b Provar Trilha B no Mac M4 do host (Wine sob Rosetta) com mod mínimo só de log. Se falhar: entregar só Trilha A e oferecer servidor Windows/hospedagem
 - ⏳ 2.4 Script de backup/restauração do mundo (`scripts/`)
 
 ### Fase 3 — Base do mod ("DragonwildsQoL")
-- ⏳ 3.1 Esqueleto UE4SS Lua: carregamento de config (`config.json`), log, liga/desliga por módulo
+- ✅ 3.1 Esqueleto UE4SS Lua em `mods/DragonwildsQoL` (config.json com recarga a quente, log, liga/desliga por módulo, falha fechada, `estado.txt`). Módulos ainda vazios até a 3.3. Parser JSON testado (`mods/testes`)
+- 🔄 3.2a `mods/telegram/rsdw_mod_cmds.py`: comandos `/mod` (grupo: ligar/desligar, dia, noite; host: `set`, `padrao`), com limites de valores. Testado. Falta plugar no bot do host
 - ⏳ 3.2 Configuração pelo **Telegram** (substitui o menu no jogo, impossível no console): `config.json` com recarga a quente, lido pelo mod; o bot do Telegram edita esse arquivo. Comandos básicos (ligar/desligar módulos, duração do dia/noite) para o grupo; opções avançadas restritas ao host. Sem painel web.
 - ⏳ 3.3 Mapear classes do jogo (dump de objetos UE4SS): ciclo dia/noite, clima, estações de crafting, baús, portas, construção
 
@@ -94,3 +95,4 @@
 - 2026-12-16: WSL e VirtualMachinePlatform ativados via DISM; aguardando reinício. Push ao GitHub funcionando.
 - 2026-12-16: Decisões do Igor: descartados construção livre (4.9), tags de baú (4.10) e interface de receitas (4.7). Configuração via Telegram. Windows 10 é só bancada; alvo final é o Linux do Mac mini.
 - 2026-12-16: Ubuntu 24.04 no WSL2 (disco em linux\instancia) e Docker instalados e testados.
+- 2026-12-16: SteamCMD + servidor oficial (Linux e Windows) baixados. Esqueleto do mod e comandos /mod do Telegram criados e testados. Aguardando Owner ID do Igor.

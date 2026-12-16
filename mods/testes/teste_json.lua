@@ -1,0 +1,10 @@
+-- Teste do json.lua com o config padrão. Rodar: lua5.4 teste_json.lua (dentro de mods/testes)
+package.path = "../DragonwildsQoL/Scripts/?.lua;" .. package.path
+local json = require("json")
+local f = assert(io.open("../DragonwildsQoL/config.default.json", "rb")); local s = f:read("a"); f:close()
+local c = assert(json.decode(s))
+assert(c.modulos.tempo.dia_minutos == 40 and c.modulos.tempo.ativo == false)
+assert(c.modulos.clima.chuva_multiplicador == 1.0)
+assert(json.decode("{ruim") == nil)
+assert(json.decode('{"a":[1,2,{"b":"x\\u00e7"}],"n":-1.5e2}').n == -150)
+print("json.lua OK")
